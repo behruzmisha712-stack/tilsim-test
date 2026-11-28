@@ -19,7 +19,7 @@
   --bg:#0a1226; --surface:#111b38; --surface-2:#16224a; --line:#243259; --ink:#e9eefb; --muted:#9aa8c8; --link:#9db8ff;
   --warn-bg:#2a2410; --warn-line:#5a4a16; --warn-ink:#f4dc9a; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);-webkit-font-smoothing:antialiased}
+body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy-deep);z-index:30}
 h1,h2,h3,p{margin:0}
 a{color:inherit}

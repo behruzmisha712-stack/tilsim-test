@@ -53,12 +53,13 @@
 [hidden]{display:none!important}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body)}
+body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:30}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 h1,h2,h3,p,ul,ol{margin:0}
+h1,.panel h1,.hero h1{word-spacing:.22em}
 ul,ol{padding:0;list-style:none}
 
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding-top:24px;padding-bottom:40px;

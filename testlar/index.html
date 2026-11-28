@@ -19,7 +19,7 @@
 :root[data-theme="dark"]{
   --bg:#0a1226; --surface:#111b38; --surface-2:#16224a; --line:#243259; --ink:#e9eefb; --muted:#9aa8c8; --link:#9db8ff; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);-webkit-font-smoothing:antialiased}
+body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -38,7 +38,7 @@ a{color:inherit}
 main .in{padding-block:28px 56px;display:grid;gap:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
 .card>div{min-width:0}
-.card h2{font:700 1.25rem/1.25 var(--f-d);text-wrap:balance}
+.card h2{word-spacing:.22em;font:700 1.25rem/1.25 var(--f-d);text-wrap:balance}
 .fan{margin-top:4px;color:var(--muted);font-size:.92rem}
 .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:.92rem}
 .meta span b{font-weight:700}
