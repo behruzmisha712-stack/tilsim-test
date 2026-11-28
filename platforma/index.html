@@ -1,0 +1,385 @@
+<title>TILSIM TEST</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap">
+<style>
+/* Reja: to'q ko'k + oltin. Bosh sahifa: sarlavha, hero va pastki qism har doim to'q ko'k; tana yorug'/tungi rejimga moslashadi. */
+:root{
+  --navy:#0b1f4a; --navy-2:#102a63; --navy-deep:#071433; --gold:#e3b23c; --gold-ink:#2b2005; --go:#1c7f48; --go-ink:#fff;
+  --bg:#f2f5fb; --surface:#ffffff; --surface-2:#eef2fa; --line:#dbe2f0; --ink:#0f1c3a; --muted:#5a6784; --link:#173f9a;
+  --warn-bg:#fff4d6; --warn-line:#efd48a; --warn-ink:#4a3600;
+  --f-d:'Playfair Display',Georgia,'Times New Roman',serif; --f-b:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --gut:max(16px,env(safe-area-inset-left,0px)); --gut-r:max(16px,env(safe-area-inset-right,0px));
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1226; --surface:#111b38; --surface-2:#16224a; --line:#243259; --ink:#e9eefb; --muted:#9aa8c8; --link:#9db8ff;
+  --warn-bg:#2a2410; --warn-line:#5a4a16; --warn-ink:#f4dc9a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1226; --surface:#111b38; --surface-2:#16224a; --line:#243259; --ink:#e9eefb; --muted:#9aa8c8; --link:#9db8ff;
+  --warn-bg:#2a2410; --warn-line:#5a4a16; --warn-ink:#f4dc9a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy-deep);z-index:30}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.in{width:100%;max-width:1180px;margin-inline:auto;padding-left:var(--gut);padding-right:var(--gut-r)}
+
+/* sarlavha */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy-deep);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.top .in{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand svg{flex:none}
+.brand b{display:block;font:800 1.3rem/1 var(--f-d);letter-spacing:.02em}
+.brand b i{font-style:normal;color:var(--gold)}
+.brand span{display:block;font-size:.68rem;color:#b9c6e6;letter-spacing:.02em;margin-top:3px}
+.nav{display:flex;gap:4px;margin-left:12px;flex:1;min-width:0}
+.nav a{padding:20px 12px 18px;font-size:.9rem;font-weight:500;color:#d5defa;text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover{color:#fff}
+.nav a[aria-current="true"]{color:var(--gold);border-bottom-color:var(--gold)}
+.auth{display:flex;gap:10px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 20px;border-radius:8px;border:1.5px solid transparent;font-weight:600;font-size:.95rem;text-decoration:none;line-height:1}
+.btn.gold{background:var(--gold);color:var(--gold-ink)}
+.btn.gold:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.go{background:var(--go);color:var(--go-ink);min-height:48px;padding:0 26px;letter-spacing:.03em;font-weight:700}
+.btn.go:hover{filter:brightness(1.08)}
+.btn.line{background:transparent;color:var(--link);border-color:var(--line)}
+.menu-btn{display:none;margin-left:auto;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:8px;min-height:40px;padding:0 14px;font-weight:600}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% 10%,#1b3c88 0,transparent 60%),linear-gradient(180deg,var(--navy) 0,var(--navy-2) 100%);color:#fff;overflow:hidden;position:relative}
+.hero .in{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;padding-block:52px 96px}
+.hero h1{font:800 clamp(2.6rem,6vw,4.4rem)/1.02 var(--f-d);letter-spacing:.01em;text-wrap:balance}
+.hero h1 i{font-style:normal;color:var(--gold)}
+.hero .sub{margin-top:14px;font-size:clamp(1.05rem,2vw,1.4rem);color:#dfe7ff}
+.quote{margin-top:26px;font:italic 500 1.15rem/1.5 var(--f-d);max-width:30ch;color:#fff}
+.quote cite{display:block;margin-top:8px;padding-left:40px;font:600 1rem var(--f-b);font-style:italic;color:var(--gold)}
+.cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.art{justify-self:end;width:100%;max-width:460px}
+.art svg{width:100%;height:auto;display:block}
+
+/* raqamlar */
+.stats{margin-top:-56px;position:relative;z-index:2}
+.stats-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(7,20,51,.14);display:grid;grid-template-columns:repeat(2,1fr)}
+.stat{display:flex;align-items:center;gap:14px;padding:20px 22px;min-width:0}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat svg{flex:none;color:var(--link)}
+.stat b{display:block;font:700 1.7rem/1.1 var(--f-b);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:.85rem;color:var(--muted)}
+.sample-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;margin-top:10px;font-size:.82rem;color:var(--muted)}
+.sample-bar label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line)}
+
+section.blk{padding-top:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(7,20,51,.05)}
+
+/* test kartasi */
+.test{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;padding:28px 30px}
+.test h2{font:800 1.6rem/1.15 var(--f-d);letter-spacing:.03em;color:var(--link)}
+.facts{margin:20px 0 24px;display:flex;flex-direction:column;gap:16px;padding:0;list-style:none}
+.facts li{display:flex;gap:14px;align-items:flex-start}
+.facts svg{flex:none;color:var(--link);margin-top:2px}
+.facts b{display:block;font-weight:700}
+.facts span{font-size:.9rem;color:var(--muted)}
+.mon{justify-self:center;width:100%;max-width:460px}
+.mon-s{border:8px solid #1a2342;border-bottom-width:14px;border-radius:10px;background:var(--surface-2);padding:10px;display:grid;grid-template-columns:1.5fr 1fr;gap:10px}
+.mq{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:7px}
+.mq i{display:block;height:6px;border-radius:3px;background:var(--line)}
+.mq i.w1{width:70%}.mq i.w2{width:45%}
+.mq .o{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:4px;padding:4px 6px}
+.mq .o u{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted)}
+.mq .o i{flex:1;height:5px}
+.mq .o.on{border-color:var(--navy);background:rgba(16,42,99,.08)}
+.mq .o.on u{background:var(--navy);border-color:var(--navy)}
+.mg{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;align-content:start}
+.mg i{aspect-ratio:1;border-radius:2px;background:var(--line)}
+.mg i.a{background:var(--navy)}.mg i.c{background:var(--gold)}
+.mon-b{height:10px;width:30%;margin:0 auto;background:#1a2342;border-radius:0 0 6px 6px}
+
+/* reyting / sertifikatlar */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pn{padding:20px 22px;min-width:0}
+.pn-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.pn-h h3{font:700 1rem var(--f-b);letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.pn-h h3 svg{color:var(--gold)}
+.pn-h a{font-size:.85rem;font-weight:600;color:var(--link);text-decoration:none;white-space:nowrap}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 8px;background:var(--surface-2)}
+td{padding:11px 8px;border-top:1px solid var(--line);white-space:nowrap}
+td.pc{font-weight:700}
+.medal{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem}
+.m1{background:var(--gold);color:var(--gold-ink)}
+.m2{background:#c4cbd8;color:#1d2538}
+.m3{background:#d99a6c;color:#2b1708}
+.certs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.certs li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.certs li:first-child{border-top:0}
+.certs .who{display:flex;align-items:center;gap:12px;min-width:0}
+.certs .who b{display:block;font-variant-numeric:tabular-nums}
+.certs .who span{font-size:.82rem;color:var(--muted)}
+.seal{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--gold-ink);display:grid;place-items:center}
+.btn.sm{min-height:34px;padding:0 12px;font-size:.82rem;border-radius:6px}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.empty{padding:26px 8px;text-align:center;color:var(--muted);font-size:.92rem}
+.empty b{display:block;color:var(--ink);margin-bottom:4px}
+
+.note{display:flex;gap:16px;align-items:flex-start;padding:18px 22px;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;color:var(--warn-ink)}
+.note svg{flex:none}
+.note b{display:block;font-weight:800;letter-spacing:.03em;margin-bottom:4px}
+
+.about{padding:26px 28px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.about p{color:var(--muted);max-width:68ch}
+.about h3{font:800 1.3rem var(--f-d);margin-bottom:6px}
+
+/* pastki qism */
+footer{margin-top:40px;background:var(--navy-deep);color:#cdd8f5}
+footer .in{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:28px;padding-block:36px 24px}
+footer h4{margin:0 0 12px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:.92rem}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer p.s{font-size:.9rem;margin-top:10px;max-width:30ch}
+.copy{border-top:1px solid rgba(255,255,255,.1);text-align:center;font-size:.82rem;padding:16px;color:#9fb0d8}
+.mono{font-variant-numeric:tabular-nums}
+
+/* oyna */
+dialog{border:0;border-radius:16px;padding:0;max-width:440px;width:calc(100% - 32px);background:var(--surface);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(5,10,28,.65)}
+.dlg{padding:24px}
+.dlg h2{font:800 1.5rem var(--f-d)}
+.dlg p.l{margin:6px 0 16px;color:var(--muted);font-size:.92rem}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.fld label{font-size:.82rem;font-weight:600}
+.fld input{min-height:44px;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg);color:var(--ink);font:inherit}
+.fld input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,178,60,.35)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--muted);margin:6px 0 14px}
+.chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--navy)}
+.tg{width:100%;background:#229ed9;color:#fff;min-height:46px;border:0;border-radius:8px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.tg[disabled]{opacity:.6;cursor:not-allowed}
+.hint{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--surface-2);font-size:.85rem;color:var(--muted)}
+.dlg-x{display:flex;justify-content:flex-end;margin-top:14px}
+
+@media (max-width:1280px){.brand span{display:none}.nav a{padding-inline:9px;font-size:.86rem}}
+@media (max-width:1120px){
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--navy-deep);padding:8px var(--gut-r) 12px var(--gut);border-bottom:1px solid rgba(255,255,255,.1);margin:0}
+  .nav.open{display:flex}
+  .nav a{padding:12px 4px;border-bottom:0}
+  .menu-btn{display:block}
+  .auth{margin-left:auto}
+  .menu-btn{margin-left:0}
+}
+@media (max-width:980px){
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--navy-deep);padding:8px var(--gut-r) 12px var(--gut);border-bottom:1px solid rgba(255,255,255,.1);margin:0}
+  .nav.open{display:flex}
+  .nav a{padding:12px 4px;border-bottom:0}
+  .menu-btn{display:block}
+  .auth{margin-left:0}
+  .hero .in{grid-template-columns:1fr;padding-block:36px 90px}
+  .art{justify-self:center;max-width:340px;order:-1}
+  .stats-card{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .test,.duo{grid-template-columns:1fr}
+  footer .in{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .auth .btn{padding:0 10px;min-height:38px;font-size:.8rem}
+  .auth .btn.ghost{display:none}
+  .brand svg{width:34px;height:31px}
+  .brand b{font-size:1.1rem}
+  .menu-btn{padding:0 10px;min-height:38px;font-size:.85rem}
+  .brand span{display:none}
+  .top .in{gap:10px}
+  .stat{padding:14px 12px;gap:10px}
+  .stat b{font-size:1.3rem}
+  .test{padding:20px 18px}
+  .about{grid-template-columns:1fr}
+  footer .in{grid-template-columns:1fr}
+  .quote cite{padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#bosh" aria-label="TILSIM TEST, bosh sahifa">
+      <svg width="44" height="40" viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M4 9c6-3 12-2 18 2v24C16 31 10 30 4 33V9z" stroke="#e3b23c" stroke-width="2.4" stroke-linejoin="round"/><path d="M40 9c-6-3-12-2-18 2v24c6-4 12-5 18-2V9z" stroke="#e3b23c" stroke-width="2.4" stroke-linejoin="round"/><path d="M30 3l5 4-9 14-4 1 1-4 7-15z" fill="#e3b23c"/></svg>
+      <div><b>TILSIM <i>TEST</i></b><span>Attestatsiyaga tayyorlov platformasi</span></div>
+    </a>
+    <nav class="nav" id="nav" aria-label="Asosiy menyu">
+      <a href="#bosh" data-sec="bosh" aria-current="true">Bosh sahifa</a>
+      <a href="#test" data-sec="test">Testlar</a>
+      <a href="#haqida" data-sec="haqida">Biz haqimizda</a>
+    </nav>
+    <div class="auth">
+      <a class="btn ghost" href="https://t.me/tilsimfilolog" target="_blank" rel="noopener">Telegram kanal</a>
+      <a class="btn gold" href="https://t.me/TILSIM_BOTIROVICH_BOT" target="_blank" rel="noopener">Test boti</a>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menyu</button>
+  </div>
+</header>
+
+<main id="bosh">
+  <section class="hero">
+    <div class="in">
+      <div>
+        <h1>TILSIM <i>TEST</i></h1>
+        <p class="sub">Attestatsiyaga tayyorlov platformasi</p>
+        <blockquote class="quote" style="margin-inline:0">“Ilmli inson — hokim, ilmsiz inson esa mahkumdir.”
+          <cite>— Behruz Botirovich</cite></blockquote>
+        <div class="cta">
+          <a class="btn go" href="../testlar/">Testlarni ko‘rish</a>
+          <a class="btn ghost" href="https://t.me/TILSIM_BOTIROVICH_BOT" target="_blank" rel="noopener">Telegram botga o‘tish</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 460 340" fill="none">
+          <ellipse cx="230" cy="312" rx="200" ry="16" fill="#000" opacity=".25"/>
+          <!-- kitoblar -->
+          <g>
+            <rect x="40" y="236" width="250" height="64" rx="6" fill="#1b3c88"/><rect x="40" y="236" width="250" height="10" rx="4" fill="#274fa8"/><rect x="48" y="256" width="234" height="36" rx="3" fill="#e8ecf8"/><path d="M48 266h234M48 276h234" stroke="#c4cde6" stroke-width="2"/>
+            <rect x="62" y="180" width="224" height="58" rx="6" fill="#142e6e"/><rect x="62" y="180" width="224" height="10" rx="4" fill="#1f449a"/><rect x="70" y="200" width="208" height="30" rx="3" fill="#e8ecf8"/><path d="M70 210h208M70 220h208" stroke="#c4cde6" stroke-width="2"/>
+            <rect x="54" y="132" width="214" height="50" rx="6" fill="#0f2559"/><rect x="54" y="132" width="214" height="9" rx="4" fill="#193b86"/><rect x="62" y="150" width="198" height="26" rx="3" fill="#e8ecf8"/><path d="M62 159h198M62 168h198" stroke="#c4cde6" stroke-width="2"/>
+            <rect x="120" y="150" width="60" height="6" rx="3" fill="#e3b23c" opacity=".0"/>
+          </g>
+          <!-- qalam va varaq -->
+          <path d="M60 296l180-26 30 12-190 28z" fill="#f4f6fb"/>
+          <path d="M96 292l150-48 8 8-148 52z" fill="#1a2342"/><path d="M246 244l14-8 6 10-12 8z" fill="#e3b23c"/>
+          <!-- kubok -->
+          <g>
+            <path d="M318 58h96v62c0 34-22 56-48 58-26-2-48-24-48-58V58z" fill="#e3b23c"/>
+            <path d="M318 58h96v14h-96z" fill="#f6d27a"/>
+            <path d="M318 74c-34 0-44 10-44 28 0 22 22 32 50 32M414 74c34 0 44 10 44 28 0 22-22 32-50 32" stroke="#e3b23c" stroke-width="10" stroke-linecap="round" fill="none" transform="translate(-10 0)"/>
+            <path d="M350 70v84c4 6 10 10 16 10" stroke="#f6d27a" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+            <rect x="354" y="176" width="24" height="46" rx="4" fill="#c4922a"/>
+            <rect x="328" y="218" width="76" height="14" rx="4" fill="#e3b23c"/>
+            <rect x="314" y="230" width="104" height="38" rx="5" fill="#101b3a"/><rect x="314" y="230" width="104" height="8" rx="4" fill="#1d2c58"/>
+            <path d="M348 106l10 10 20-24" stroke="#0b1f4a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="in stats">
+    <div class="stats-card" id="stats"></div>
+  </div>
+
+  <section class="blk in" id="test">
+    <div class="card test">
+      <div>
+        <h2 id="t-name">TESTLAR</h2>
+        <ul class="facts">
+          <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c3-1.5 6-1 9 1v14c-3-2-6-2.500-9-1V5zM21 5c-3-1.500-6-1-9 1v14c3-2 6-2.500 9-1V5z"/></svg>
+            <div><b id="t-sec">Bo‘limlar</b><span id="t-secn">Test bo‘limlari shu yerda ko‘rinadi</span></div></li>
+          <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <div><b id="t-min">—</b><span>Testni ishlash uchun vaqt (har test uchun alohida belgilanadi)</span></div></li>
+          <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 114 2c-.9.6-1.500 1-1.500 2M12 17h.01"/></svg>
+            <div><b id="t-q">—</b><span>Har bir savolda 4 ta variant</span></div></li>
+          <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.500 14l-1.500 7 5-3 5 3-1.500-7"/></svg>
+            <div><b id="t-pass">—</b><span>O‘tish bali (har test uchun alohida belgilanadi)</span></div></li>
+        </ul>
+        <a class="btn go" id="t-go" href="../testlar/">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>TESTLAR RO‘YXATI</a>
+      </div>
+      <div class="mon" aria-hidden="true">
+        <div class="mon-s">
+          <div class="mq"><i class="w1"></i><i></i><div class="o"><u></u><i></i></div><div class="o on"><u></u><i></i></div><div class="o"><u></u><i></i></div><div class="o"><u></u><i></i></div></div>
+          <div class="mg" id="mg"></div>
+        </div>
+        <div class="mon-b"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk in">
+    <div class="note" role="note">
+      <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 5L2 43h44L24 5z" fill="#f2b61e" stroke="#4a3600" stroke-width="2.500" stroke-linejoin="round"/><path d="M24 18v13M24 36v2" stroke="#2b2005" stroke-width="4" stroke-linecap="round"/></svg>
+      <div><b>MUHIM ESLATMA!</b>Vaqt testni boshlaganingizda yurib ketadi va sahifani yopsangiz ham to‘xtamaydi.<br>Testni boshlashdan oldin yetarlicha tayyorlanganingizga ishonch hosil qiling.</div>
+    </div>
+  </section>
+
+  <section class="blk in" id="haqida">
+    <div class="card about">
+      <svg width="56" height="52" viewBox="0 0 44 40" fill="none" aria-hidden="true" style="color:var(--gold)"><path d="M4 9c6-3 12-2 18 2v24C16 31 10 30 4 33V9z" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round"/><path d="M40 9c-6-3-12-2-18 2v24c6-4 12-5 18-2V9z" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round"/></svg>
+      <div><h3>Biz haqimizda</h3>
+      <p>TILSIM TEST — Ona tili va adabiyot o‘qituvchilarini attestatsiyaga tayyorlash uchun yaratilgan platforma. Savollarni mutaxassislar tuzadi, har bir test mavzular bo‘yicha tahlil qilinadi. Yangiliklar va darslar @tilsimfilolog Telegram kanalida.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <div>
+      <div class="brand"><svg width="40" height="36" viewBox="0 0 44 40" fill="none" aria-hidden="true"><path d="M4 9c6-3 12-2 18 2v24C16 31 10 30 4 33V9z" stroke="#e3b23c" stroke-width="2.400" stroke-linejoin="round"/><path d="M40 9c-6-3-12-2-18 2v24c6-4 12-5 18-2V9z" stroke="#e3b23c" stroke-width="2.400" stroke-linejoin="round"/></svg><div><b style="color:#fff">TILSIM <i>TEST</i></b></div></div>
+      <p class="s">Attestatsiyaga tayyorlov platformasi</p>
+    </div>
+    <div><h4>Menyu</h4><ul><li><a href="#bosh">Bosh sahifa</a></li><li><a href="#test">Testlar</a></li><li><a href="#haqida">Biz haqimizda</a></li></ul></div>
+        <div><h4>Bog‘lanish</h4><ul><li>Telegram kanal: <a class="mono" href="https://t.me/tilsimfilolog" target="_blank" rel="noopener">@tilsimfilolog</a></li><li>Test boti: <a class="mono" href="https://t.me/TILSIM_BOTIROVICH_BOT" target="_blank" rel="noopener">@TILSIM_BOTIROVICH_BOT</a></li></ul></div>
+  </div>
+  <div class="copy">TILSIM TEST © 2026. Barcha huquqlar himoyalangan.</div>
+</footer>
+
+
+
+<script>
+(function () {
+  'use strict';
+  var ICONS = [
+    '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3.500V8h4.500zM9 12h8v1.800H9zm0 4h8v1.800H9z"/></svg>',
+    '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 114 2c-.9.6-1.500 1-1.500 2M12 17h.01"/></svg>'
+  ];
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function show(list) {
+    var n = list.length, q = list.reduce(function (a, t) { return a + t.questions; }, 0);
+    $('#stats').innerHTML = [[n, 'Testlar soni'], [q, 'Jami savollar']].map(function (x, i) {
+      return '<div class="stat">' + ICONS[i] + '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div></div>';
+    }).join('');
+    var t = list[0];
+    if (t) {
+      $('#t-name').textContent = n > 1 ? 'TESTLAR (' + n + ' ta)' : t.name.toUpperCase();
+      $('#t-sec').textContent = n > 1 ? 'Eng yangi test: ' + t.name : t.sections.length + ' ta bo‘limdan iborat';
+      $('#t-secn').textContent = t.sections.join(', ');
+      $('#t-min').textContent = t.minutes + ' daqiqa';
+      $('#t-q').textContent = t.questions + ' ta savol';
+      $('#t-pass').textContent = t.pass + '% va undan yuqori natijaga';
+      if (n === 1) $('#t-go').setAttribute('href', '../testlar/' + t.slug + '.html');
+    } else {
+      $('#t-name').textContent = 'TESTLAR TEZ ORADA';
+      $('#t-sec').textContent = 'Yangi testlar tayyorlanmoqda';
+      $('#t-secn').textContent = 'Yangiliklar uchun @tilsimfilolog kanaliga obuna bo‘ling';
+    }
+    var g = '';
+    for (var i = 0; i < 30; i++) g += '<i class="' + (i < 11 ? 'a' : i === 11 ? 'c' : '') + '"></i>';
+    $('#mg').innerHTML = g;
+  }
+  show([]);
+  try {
+    fetch('../testlar/testlar.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(show).catch(function () {});
+  } catch (e) {}
+
+  $('#menu-btn').addEventListener('click', function () {
+    var o = $('#nav').classList.toggle('open');
+    this.setAttribute('aria-expanded', o);
+  });
+  $$('.nav a[data-sec]').forEach(function (a) { a.addEventListener('click', function () { $('#nav').classList.remove('open'); }); });
+  var secs = ['bosh', 'test', 'haqida'];
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) $$('.nav a[data-sec]').forEach(function (a) { a.setAttribute('aria-current', a.dataset.sec === e.target.id ? 'true' : 'false'); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    secs.forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+})();
+</script>
+
