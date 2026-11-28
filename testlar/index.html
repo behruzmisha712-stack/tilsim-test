@@ -63,7 +63,7 @@ main .in{padding-block:28px 56px;display:grid;gap:16px}
 <main><div class="in" id="list"></div></main>
 <script>
 (function () {
-  var DATA = [];
+  var DATA = [{"slug": "test-11", "name": "TEST 11", "fan": "Ona tili va adabiyot", "minutes": 105, "questions": 35, "pass": 86.0, "sections": ["Ona tili", "Adabiyot"], "date": "2026-11-28"}];
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function dur(m) { var h = Math.floor(m / 60), r = m % 60; return (h ? h + ' soat ' : '') + (r ? r + ' daqiqa' : ''); }
   var el = document.getElementById('list');
