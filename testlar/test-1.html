@@ -532,6 +532,7 @@ ul,ol{padding:0;list-style:none}
   var LETTERS = 'ABCDEF';
   var TOIFA_ON = true;
   var API_URL = "https://178-218-207-211.sslip.io", SLUG = "test-1", TEST_NAME = "TEST 1";
+  var ONCE = true;
   var LS_KEY = 'tilsim-imtihon-test-1-v1';
   var FULL_SEC = 105 * 60, QUICK_SEC = 3 * 60;
 
@@ -631,6 +632,31 @@ ul,ol{padding:0;list-style:none}
   }
 
   /* ---------- Boshlanish ---------- */
+  /* ---------- Faqat bir marta ishlash ---------- */
+  var LOCKED = '';
+  function doneKey() { return 'tilsim-done-' + (SLUG || 'excel'); }
+  function isDoneLocal() { try { return localStorage.getItem(doneKey()) === '1'; } catch (e) { return false; } }
+  function markDoneLocal() { try { localStorage.setItem(doneKey(), '1'); } catch (e) {} }
+  function applyLock() {
+    if (!ONCE || !LOCKED) return;
+    var b = $('#start-btn'); b.disabled = true; b.textContent = 'Bu testni allaqachon ishlagansiz';
+    $('#h-status').textContent = LOCKED; $('#restart-btn').hidden = true;
+  }
+  function lockStart(msg) { LOCKED = msg; applyLock(); }
+  function checkOnce() {
+    if (!ONCE) return;
+    var q = $('input[name="mode"][value="quick"]'); if (q && q.closest('label')) q.closest('label').hidden = true;
+    if (isDoneLocal() && !(S && S.finishedAt) && !(S && !S.finishedAt)) lockStart('Bu test faqat bir marta ishlanadi. Siz uni allaqachon ishlagansiz.');
+    var d = tgData();
+    if (API_URL && SLUG && d && !(S && !S.finishedAt)) {
+      fetch(API_URL + '/holat', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ slug: SLUG, initData: d }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && j.ishlagan) { markDoneLocal(); lockStart('Bu test faqat bir marta ishlanadi. Natijangiz: ' + j.foiz + '% (' + j.togri + ' / ' + j.jami + ').'); }
+        }).catch(function () {});
+    }
+  }
+
   function renderStart() {
     var live = S && !S.finishedAt;
     if (live && !$('#name-input').value) { $('#name-input').value = S.name || ''; $('#user-input').value = S.user || ''; }
@@ -646,12 +672,13 @@ ul,ol{padding:0;list-style:none}
     $('#h-status').textContent = live
       ? done + ' ta savolga javob berdingiz, ' + (Q.length - done) + ' ta qoldi · ' + fmt(remaining()) + ' vaqt qoldi'
       : '';
-    $('#restart-btn').hidden = !live;
+    $('#restart-btn').hidden = !live || ONCE;
     $('#compose').innerHTML = SECTIONS.map(function (sc) {
       var c = 0;
       for (var k = sc.from; k <= sc.to; k++) if (live && S.answers[k - 1] !== undefined) c++;
       return '<li><span class="rng">' + sc.from + '–' + sc.to + '</span><span>' + esc(sc.name) + '</span><span class="cnt">' + c + ' / ' + (sc.to - sc.from + 1) + '</span></li>';
     }).join('');
+    applyLock();
   }
 
   function startExam() {
@@ -803,6 +830,7 @@ ul,ol{padding:0;list-style:none}
     if (!S || S.finishedAt) return;
     S.finishedAt = Date.now();
     S.reason = reason;
+    if (ONCE) markDoneLocal();
     save();
     stopTimer();
     closeModal();
@@ -943,7 +971,7 @@ ul,ol{padding:0;list-style:none}
 
     $('#res-body').innerHTML =
       '<div class="res-top"><div class="brand"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c4-1.5 8-1.5 12 1v18c-4-2.5-8-2.5-12-1z"/><path d="M28 7c-4-1.5-8-1.5-12 1v18c4-2.5 8-2.5 12-1z"/></svg><a href="../platforma/" data-leave="1"><span>TILSIM <b>TEST</b></span></a></div>' +
-      '<button type="button" class="btn ghost" id="again-btn">Yangi urinish</button></div>' +
+      (ONCE ? '' : '<button type="button" class="btn ghost" id="again-btn">Yangi urinish</button>') + '</div>' +
       '<div class="res-card"><div class="res-main"><p class="eyebrow">' + esc(S.name) + ' · ID ' + esc(S.id) + '</p>' +
       '<div class="ring" style="--p:' + pct + '" role="img" aria-label="Natija ' + pct + ' foiz"><div><div class="pct">' + String(pct).replace('.', ',') + '<span>%</span></div></div></div>' +
       '<div class="tiles"><div class="tile"><span>Ball</span><b>' + String(pct).replace('.', ',') + '/100</b></div>' +
@@ -1087,6 +1115,7 @@ ul,ol{padding:0;list-style:none}
   if (API_URL && SLUG) { var fn = $('#fine-note'); if (fn) fn.textContent = 'Test tugagach natijangiz (ism, ball, vaqt) o‘qituvchiga yuboriladi.'; }
   flushQueue();
   S = load();
+  if (ONCE && S && S.finishedAt) markDoneLocal();
   if (S && S.finishedAt) {
     submitResult(); flushQueue();
     renderResult();
@@ -1097,5 +1126,6 @@ ul,ol{padding:0;list-style:none}
     view('start');
     renderStart();
   }
+  checkOnce();
 })();
 </script>
