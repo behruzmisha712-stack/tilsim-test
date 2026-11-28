@@ -461,7 +461,7 @@ ul,ol{padding:0;list-style:none}
             <li>Javoblar avtomatik saqlanadi.</li>
             <li>Ekranda ismingiz, ID raqamingiz va joriy vaqt suv belgisi bo‘lib turadi.</li>
           </ul>
-          <p class="fine">Natija faqat shu sahifada ko‘rsatiladi va boshqa joyga yuborilmaydi.</p>
+          <p class="fine" id="fine-note">Natija faqat shu sahifada ko‘rsatiladi va boshqa joyga yuborilmaydi.</p>
         </section>
       </aside>
     </div>
@@ -1084,6 +1084,7 @@ ul,ol{padding:0;list-style:none}
     var tu = Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user;
     if (tu && !$('#name-input').value) $('#name-input').value = ((tu.first_name || '') + ' ' + (tu.last_name || '')).trim();
     if (tu && tu.username && !$('#user-input').value) $('#user-input').value = '@' + tu.username; } } catch (e) {}
+  if (API_URL && SLUG) { var fn = $('#fine-note'); if (fn) fn.textContent = 'Test tugagach natijangiz (ism, ball, vaqt) o‘qituvchiga yuboriladi.'; }
   flushQueue();
   S = load();
   if (S && S.finishedAt) {
