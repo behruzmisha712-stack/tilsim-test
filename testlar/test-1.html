@@ -652,7 +652,11 @@ ul,ol{padding:0;list-style:none}
       fetch(API_URL + '/holat', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ slug: SLUG, initData: d }) })
         .then(function (r) { return r.json(); })
         .then(function (j) {
-          if (j && j.ishlagan) { markDoneLocal(); lockStart('Bu test faqat bir marta ishlanadi. Natijangiz: ' + j.foiz + '% (' + j.togri + ' / ' + j.jami + ').'); }
+          if (j && j.ishlagan) {
+            markDoneLocal();
+            lockStart(j.holat === 'boshlagan' ? 'Siz bu testni allaqachon boshlagansiz. Bu test faqat bir marta ishlanadi, qayta boshlab bo‘lmaydi.'
+              : 'Bu test faqat bir marta ishlanadi. Natijangiz: ' + j.foiz + '% (' + j.togri + ' / ' + j.jami + ').');
+          }
         }).catch(function () {});
     }
   }
@@ -686,7 +690,7 @@ ul,ol{padding:0;list-style:none}
     var cat = TOIFA_ON ? $('#cat-input').value : '';
     var user = ($('#user-input').value || '').trim();
     var quick = $('input[name="mode"]:checked').value === 'quick';
-    S = {
+    var ns = {
       name: name, user: user, cat: cat,
       id: String(1000000 + Math.floor(Math.random() * 8999999)),
       startAt: Date.now(),
@@ -694,8 +698,23 @@ ul,ol{padding:0;list-style:none}
       answers: {}, flags: {}, cur: 0, finishedAt: null, reason: null,
       perm: Q.map(function (q) { return (SHUFFLE && !q.open && !q.fix) ? shuffled(q.o.length) : q.o.map(function (_, j) { return j; }); })
     };
-    save();
-    enterExam();
+    function go() { ns.startAt = Date.now(); S = ns; save(); enterExam(); }
+    if (!API_URL || !SLUG || (quick && QUICK_SEC !== FULL_SEC)) { go(); return; }
+    var btn = $('#start-btn'), old = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Tekshirilmoqda…';
+    var done = false;
+    function fin(res) {
+      if (done) return; done = true;
+      btn.disabled = false; btn.textContent = old;
+      if (res && res.rad) { lockStart(res.xabar || 'Bu testni qayta boshlab bo‘lmaydi.'); markDoneLocal(); return; }
+      go();
+    }
+    var tm = setTimeout(function () { fin(null); }, 6000);   // server javob bermasa, ishtirokchini to‘xtatmaymiz
+    fetch(API_URL + '/boshlash', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({
+      slug: SLUG, testName: TEST_NAME, attempt: ns.id, name: ns.name, cat: ns.cat, total: Q.length, limit: ns.limit, bir: ONCE, initData: tgData() }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { clearTimeout(tm); fin(j); })
+      .catch(function () { clearTimeout(tm); fin(null); });
   }
 
   function enterExam() {
