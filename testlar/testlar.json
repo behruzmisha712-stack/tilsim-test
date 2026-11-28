@@ -1,0 +1,15 @@
+[
+ {
+  "slug": "test-1",
+  "name": "TEST 1",
+  "fan": "Ona tili va adabiyot",
+  "minutes": 105,
+  "questions": 35,
+  "pass": 86.0,
+  "sections": [
+   "Ona tili",
+   "Adabiyot"
+  ],
+  "date": "2026-11-29"
+ }
+]
