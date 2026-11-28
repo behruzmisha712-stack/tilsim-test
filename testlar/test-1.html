@@ -225,6 +225,14 @@ ul,ol{padding:0;list-style:none}
 .res-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .res-act a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:9px;background:var(--gold);color:var(--gold-ink);font-weight:700;text-decoration:none}
 .res-note{font-size:.8rem;color:var(--head-muted);margin-top:6px}
+.app-nav{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.app-nav a,.res-act a.alt{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:.92rem;text-decoration:none;white-space:nowrap}
+.app-nav a{color:var(--ink)}
+.app-nav a:hover{border-color:var(--muted)}
+.res-act a.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.res-act a.alt:hover{border-color:#fff}
+.res-top .brand a{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+@media (max-width:560px){.app-nav{flex-wrap:nowrap}.app-nav a{padding:0 10px;font-size:.85rem}.app-t{display:none}}
 .res-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
 .res-top .brand{color:var(--ink)}
 .res-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -395,6 +403,7 @@ ul,ol{padding:0;list-style:none}
   <div class="app-h"><div class="app-h-in">
     <span class="app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.9 6.8 18.6l1-5.8L3.5 8.7l5.9-.9z"/></svg></span>
     <div class="app-t"><b>Attestatsiya</b><span>Ona tili va adabiyot</span></div>
+    <nav class="app-nav" aria-label="Sahifalar"><a href="./">← Testlar</a><a href="../platforma/">Bosh sahifa</a></nav>
     <div class="app-u"><span id="u-name">Mehmon</span><span class="av" id="u-av">M</span></div>
   </div></div>
   <div class="wrap">
@@ -929,7 +938,7 @@ ul,ol{padding:0;list-style:none}
     }).join('');
 
     $('#res-body').innerHTML =
-      '<div class="res-top"><div class="brand"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c4-1.5 8-1.5 12 1v18c-4-2.5-8-2.5-12-1z"/><path d="M28 7c-4-1.5-8-1.5-12 1v18c4-2.5 8-2.5 12-1z"/></svg><span>TILSIM <b>TEST</b></span></div>' +
+      '<div class="res-top"><div class="brand"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c4-1.5 8-1.5 12 1v18c-4-2.5-8-2.5-12-1z"/><path d="M28 7c-4-1.5-8-1.5-12 1v18c4-2.5 8-2.5 12-1z"/></svg><a href="../platforma/" data-leave="1"><span>TILSIM <b>TEST</b></span></a></div>' +
       '<button type="button" class="btn ghost" id="again-btn">Yangi urinish</button></div>' +
       '<div class="res-card"><div class="res-main"><p class="eyebrow">' + esc(S.name) + ' · ID ' + esc(S.id) + '</p>' +
       '<div class="ring" style="--p:' + pct + '" role="img" aria-label="Natija ' + pct + ' foiz"><div><div class="pct">' + String(pct).replace('.', ',') + '<span>%</span></div></div></div>' +
@@ -938,7 +947,7 @@ ul,ol{padding:0;list-style:none}
       '<div class="tile"><span>Javobsiz</span><b>' + skipped + '</b></div><div class="tile"><span>Vaqt</span><b>' + Math.floor(used / 60) + ' daq ' + (used % 60) + ' s</b></div><div class="tile"><span>Sana</span><b style="font-size:.95rem">' + dateTxt + '</b></div></div>' +
       verdictHtml(pct, pass, need) +
       (S.reason === 'time' ? '<p class="timeup">Vaqt tugadi, javoblar avtomatik yuborildi.</p>' : '') +
-      '<div class="res-act"><a href="' + shareUrl(pct) + '" target="_blank" rel="noopener">Natijani ulashish</a></div>' +
+      '<div class="res-act"><a href="' + shareUrl(pct) + '" target="_blank" rel="noopener">Natijani ulashish</a><a class="alt" href="./" data-leave="1">← Testlar ro‘yxati</a><a class="alt" href="../platforma/" data-leave="1">Bosh sahifa</a></div>' +
       '<p class="res-note">Bu mashq natijasi, rasmiy attestatsiya natijasi emas.</p>' +
       '</div><div class="res-secs"><h2>Bo‘limlar bo‘yicha</h2>' +
       per.map(function (p) {
@@ -1026,6 +1035,7 @@ ul,ol{padding:0;list-style:none}
 
   $('#res-body').addEventListener('click', function (e) {
     if (e.target.id === 'again-btn') { resetAll(); return; }
+    if (e.target.closest && e.target.closest('[data-leave]')) { wipe(); return; }
     var t = e.target.closest('[data-topic]');
     if (!t) return;
     var i = +t.dataset.topic;
