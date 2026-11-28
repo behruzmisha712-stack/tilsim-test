@@ -1,3 +1,6 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TEST 1</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -232,7 +235,7 @@ ul,ol{padding:0;list-style:none}
 .res-act a.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
 .res-act a.alt:hover{border-color:#fff}
 .res-top .brand a{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
-@media (max-width:560px){.app-nav{flex-wrap:nowrap}.app-nav a{padding:0 10px;font-size:.85rem}.app-t{display:none}}
+@media (max-width:560px){.app-nav{flex-wrap:nowrap}.app-nav a{padding:0 10px;font-size:.85rem}.app-h-in .app-t{display:none}}
 .res-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
 .res-top .brand{color:var(--ink)}
 .res-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -395,6 +398,7 @@ ul,ol{padding:0;list-style:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .passage{border-left-color:var(--gold)}}
 @media (max-width:860px){.h-grid{grid-template-columns:minmax(0,1fr)}.hero{padding:22px}.hero .facts{gap:22px}}
 @media (max-width:480px){.timer .tb b{min-width:40px;font-size:1.25rem}.app-u span:first-child{display:none}}
+.num{font-family:var(--f-body);font-weight:800}
 </style>
 
 <div id="wm" hidden aria-hidden="true"></div>
@@ -411,7 +415,7 @@ ul,ol{padding:0;list-style:none}
       <div class="h-main">
         <section class="hero">
           <p class="eyebrow">Onlayn imtihon</p>
-          <h1>TEST 1</h1>
+          <h1>TEST <span class="num">1</span></h1>
           <p class="hero-sub">Mutaxassislik, kasbiy standart va pedagogik mahorat bo‘yicha attestatsiyaga yakuniy tayyorlik.</p>
           <div class="facts">
             <div class="fact"><span>Savollar</span><b>35 ta</b></div>

@@ -49,6 +49,12 @@ main .in{padding-block:28px 56px;display:grid;gap:16px}
 .empty b{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:6px}
 .foot{color:var(--muted);font-size:.85rem;padding-bottom:8px}
 @media (max-width:600px){.card{grid-template-columns:1fr}.btn{width:100%}}
+.num{font-family:var(--f-b);font-weight:800}
+.facts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.facts li{display:flex;gap:12px;align-items:flex-start}
+.facts svg{flex:none;color:var(--link);margin-top:2px}
+.facts b{display:block;font-weight:700}
+.facts span{display:block;color:var(--muted);font-size:.9rem}
 </style>
 </head>
 <body>
@@ -68,10 +74,17 @@ main .in{padding-block:28px 56px;display:grid;gap:16px}
   function dur(m) { var h = Math.floor(m / 60), r = m % 60; return (h ? h + ' soat ' : '') + (r ? r + ' daqiqa' : ''); }
   var el = document.getElementById('list');
   if (!DATA.length) { el.innerHTML = '<div class="empty"><b>Testlar tez orada qo‘shiladi</b>Yangiliklar uchun @tilsimfilolog kanaliga obuna bo‘ling.</div>'; return; }
+  function nm(x) { return esc(x).replace(/\d+/g, '<span class="num">$&</span>'); }
+  var IC = {"book": "<svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 5c3-1.5 6-1 9 1v14c-3-2-6-2.5-9-1V5zM21 5c-3-1.5-6-1-9 1v14c3-2 6-2.5 9-1V5z\"/></svg>", "clock": "<svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>", "q": "<svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 17h.01\"/></svg>", "medal": "<svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"M8.5 14l-1.5 7 5-3 5 3-1.5-7\"/></svg>"};
+  function fact(k, b, sp) { return '<li>' + IC[k] + '<div><b>' + b + '</b><span>' + sp + '</span></div></li>'; }
   el.innerHTML = DATA.map(function (t) {
-    return '<article class="card"><div><h2>' + esc(t.name) + '</h2>' + (t.fan ? '<p class="fan">' + esc(t.fan) + '</p>' : '') +
-      '<div class="meta"><span><b>' + t.questions + '</b> ta savol</span><span><b>' + esc(dur(t.minutes)) + '</b></span><span>O‘tish bali: <b>' + t.pass + '%</b></span></div>' +
-      '<p class="secs">' + esc(t.sections.join(' · ')) + '</p></div>' +
+    return '<article class="card"><div><h2>' + nm(t.name) + '</h2>' + (t.fan ? '<p class="fan">' + esc(t.fan) + '</p>' : '') +
+      '<ul class="facts">' +
+      fact('book', t.sections.length + ' ta bo‘limdan iborat', esc(t.sections.join(', '))) +
+      fact('clock', esc(dur(t.minutes)), 'Test boshlanganda vaqt yurib ketadi') +
+      fact('q', t.questions + ' ta savol', 'Har bir savolda 4 ta variant') +
+      fact('medal', t.pass + '% va undan yuqori natijaga', 'O‘tish bali') +
+      '</ul></div>' +
       '<a class="btn" href="' + esc(t.slug) + '.html">BOSHLASH</a></article>';
   }).join('');
 })();

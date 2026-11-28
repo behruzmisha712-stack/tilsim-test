@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TILSIM TEST</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -203,8 +208,13 @@ dialog::backdrop{background:rgba(5,10,28,.65)}
   .quote cite{padding-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.num{font-family:var(--f-b);font-weight:800}
+.stat b .num{display:inline;font-size:inherit;color:inherit}
+body{margin:0}
 </style>
 
+</head>
+<body>
 <header class="top">
   <div class="in">
     <a class="brand" href="#bosh" aria-label="TILSIM TEST, bosh sahifa">
@@ -273,19 +283,17 @@ dialog::backdrop{background:rgba(5,10,28,.65)}
   <section class="blk in" id="test">
     <div class="card test">
       <div>
-        <h2 id="t-name">TESTLAR</h2>
+        <h2 id="t-name">ONLAYN TEST PLATFORMASI</h2>
         <ul class="facts">
           <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c3-1.5 6-1 9 1v14c-3-2-6-2.500-9-1V5zM21 5c-3-1.500-6-1-9 1v14c3-2 6-2.500 9-1V5z"/></svg>
-            <div><b id="t-sec">Bo‘limlar</b><span id="t-secn">Test bo‘limlari shu yerda ko‘rinadi</span></div></li>
+            <div><b>Matnli va rasmli savollar</b><span>Attestatsiya formatidagi savollar: Ona tili va adabiyot</span></div></li>
           <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <div><b id="t-min">—</b><span>Testni ishlash uchun vaqt (har test uchun alohida belgilanadi)</span></div></li>
+            <div><b>Vaqt hisobi</b><span>Test boshlanganda vaqt yurib ketadi, sahifani yopsangiz ham to‘xtamaydi</span></div></li>
           <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 114 2c-.9.6-1.500 1-1.500 2M12 17h.01"/></svg>
-            <div><b id="t-q">—</b><span>Har bir savolda 4 ta variant</span></div></li>
+            <div><b>Har bir ishtirokchiga alohida tartib</b><span>Variantlar tartibi har kimda har xil bo‘ladi</span></div></li>
           <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.500 14l-1.500 7 5-3 5 3-1.500-7"/></svg>
-            <div><b id="t-pass">—</b><span>O‘tish bali (har test uchun alohida belgilanadi)</span></div></li>
+            <div><b>Natija darhol chiqadi</b><span>Foiz, toifa bo‘yicha xulosa va xatolar tahlili</span></div></li>
         </ul>
-        <a class="btn go" id="t-go" href="../testlar/">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>TESTLAR RO‘YXATI</a>
       </div>
       <div class="mon" aria-hidden="true">
         <div class="mon-s">
@@ -341,22 +349,8 @@ dialog::backdrop{background:rgba(5,10,28,.65)}
   function show(list) {
     var n = list.length, q = list.reduce(function (a, t) { return a + t.questions; }, 0);
     $('#stats').innerHTML = [[n, 'Testlar soni'], [q, 'Jami savollar']].map(function (x, i) {
-      return '<div class="stat">' + ICONS[i] + '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div></div>';
+      return '<div class="stat">' + ICONS[i] + '<div><b><span class="num">' + x[0] + '</span></b><span>' + x[1] + '</span></div></div>';
     }).join('');
-    var t = list[0];
-    if (t) {
-      $('#t-name').textContent = n > 1 ? 'TESTLAR (' + n + ' ta)' : t.name.toUpperCase();
-      $('#t-sec').textContent = n > 1 ? 'Eng yangi test: ' + t.name : t.sections.length + ' ta bo‘limdan iborat';
-      $('#t-secn').textContent = t.sections.join(', ');
-      $('#t-min').textContent = t.minutes + ' daqiqa';
-      $('#t-q').textContent = t.questions + ' ta savol';
-      $('#t-pass').textContent = t.pass + '% va undan yuqori natijaga';
-      if (n === 1) $('#t-go').setAttribute('href', '../testlar/' + t.slug + '.html');
-    } else {
-      $('#t-name').textContent = 'TESTLAR TEZ ORADA';
-      $('#t-sec').textContent = 'Yangi testlar tayyorlanmoqda';
-      $('#t-secn').textContent = 'Yangiliklar uchun @tilsimfilolog kanaliga obuna bo‘ling';
-    }
     var g = '';
     for (var i = 0; i < 30; i++) g += '<i class="' + (i < 11 ? 'a' : i === 11 ? 'c' : '') + '"></i>';
     $('#mg').innerHTML = g;
@@ -382,4 +376,5 @@ dialog::backdrop{background:rgba(5,10,28,.65)}
   }
 })();
 </script>
-
+</body>
+</html>
