@@ -88,6 +88,23 @@ ul,ol{padding:0;list-style:none}
 .brand b{color:var(--gold-text)}
 
 /* boshlanish ekrani */
+.adm{display:grid;gap:12px;margin-top:16px}
+.adm-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.adm-h h2{margin:0}
+.adm-tag{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.adm-sum{margin:0;color:var(--muted);font-size:.92rem}
+.adm-list{display:grid;gap:8px}
+.adm-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.adm-row .o{font-weight:800;font-size:1.05rem;text-align:center;font-variant-numeric:tabular-nums}
+.adm-row.top1 .o,.adm-row.top2 .o,.adm-row.top3 .o{font-size:1.25rem}
+.adm-row .n{min-width:0}
+.adm-row .n b{display:block;overflow-wrap:anywhere}
+.adm-row .n span{display:block;color:var(--muted);font-size:.84rem}
+.adm-row .p{text-align:right;font-variant-numeric:tabular-nums}
+.adm-row .p b{display:block;font-size:1.1rem}
+.adm-row .p span{display:block;color:var(--muted);font-size:.84rem}
+.adm-un h3{margin:6px 0;font-size:.95rem}
+.adm-un p{margin:2px 0;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
 .start{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
 .panel{background-color:var(--head);color:var(--head-ink);padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:44px;min-height:460px;
   background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 1px,transparent 1px 24px),repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 1px,transparent 1px 24px)}
@@ -431,6 +448,13 @@ ul,ol{padding:0;list-style:none}
           <h2>Test tarkibi</h2>
           <ul id="compose"></ul>
         </section>
+        <section class="card adm" id="admin-room" hidden>
+          <div class="adm-h"><h2>🏆 Natijalar xonasi</h2><span class="adm-tag">faqat admin</span></div>
+          <p class="adm-sum" id="adm-sum" role="status">Yuklanmoqda…</p>
+          <div id="adm-list" class="adm-list"></div>
+          <div id="adm-un"></div>
+          <button type="button" class="link-w" id="adm-refresh">Yangilash</button>
+        </section>
       </div>
       <aside class="h-side">
         <section class="card user-card">
@@ -659,6 +683,38 @@ ul,ol{padding:0;list-style:none}
           }
         }).catch(function () {});
     }
+  }
+
+  /* ---------- Natijalar xonasi (faqat admin, Telegram orqali tasdiqlanadi) ---------- */
+  function fmtSec(t) {
+    t = Math.max(0, Math.round(t || 0));
+    var h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), x = t % 60;
+    return (h ? h + ' soat ' : '') + m + ' daq' + (!h && x ? ' ' + x + ' s' : '');
+  }
+  function loadAdminRoom() {
+    var d = tgData();
+    if (!API_URL || !SLUG || !d) return;
+    fetch(API_URL + '/admin', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ slug: SLUG, initData: d }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.ok) return;
+        $('#admin-room').hidden = false;
+        var L = j.natijalar || [];
+        $('#adm-sum').textContent = L.length ? ('Ishtirokchilar: ' + L.length + ' · O‘rtacha natija: ' + j.ortacha + '%') : 'Hozircha yakunlangan natija yo‘q.';
+        $('#adm-list').innerHTML = L.map(function (x) {
+          var medal = x.orin === 1 ? '🥇' : x.orin === 2 ? '🥈' : x.orin === 3 ? '🥉' : x.orin;
+          var who = esc(x.ism) + (x.tasdiq ? ' ✅' : ' ❔');
+          var sub = (x.username ? '@' + esc(x.username) + ' · ' : '') + (x.toifa ? esc(x.toifa) + ' · ' : '') + esc((x.vaqt || '').slice(5, 16));
+          return '<div class="adm-row top' + (x.orin <= 3 ? x.orin : 0) + '"><div class="o">' + medal + '</div><div class="n"><b>' + who + '</b><span>' + sub + '</span></div>' +
+            '<div class="p"><b>' + x.foiz + '%</b><span>' + x.togri + ' / ' + x.jami + ' · ' + esc(fmtSec(x.soniya)) + '</span></div></div>';
+        }).join('');
+        var U = j.yakunlanmagan || [];
+        var run = U.filter(function (u) { return u.holat === 'ishlayapti'; }), drop = U.filter(function (u) { return u.holat !== 'ishlayapti'; });
+        function line(u) { return '<p>• ' + esc(u.ism) + (u.tasdiq ? ' ✅' : ' ❔') + (u.username ? ' @' + esc(u.username) : '') + ' · boshlagan: ' + esc((u.boshlagan || '').slice(5, 16)) + '</p>'; }
+        $('#adm-un').className = 'adm-un';
+        $('#adm-un').innerHTML = (run.length ? '<h3>⏳ Hozir ishlayotganlar: ' + run.length + '</h3>' + run.map(line).join('') : '') +
+          (drop.length ? '<h3>⚠️ Boshlagan, lekin yakunlamaganlar: ' + drop.length + '</h3>' + drop.map(line).join('') : '');
+      }).catch(function () {});
   }
 
   function renderStart() {
@@ -1146,5 +1202,7 @@ ul,ol{padding:0;list-style:none}
     renderStart();
   }
   checkOnce();
+  loadAdminRoom();
+  var ar = $('#adm-refresh'); if (ar) ar.addEventListener('click', loadAdminRoom);
 })();
 </script>
